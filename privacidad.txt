@@ -1,0 +1,18 @@
+REDUCIDOR — PRIVACIDAD
+
+Reducidor procesa las fotos y los vídeos en tu ordenador. No requiere cuenta.
+No incluye analítica, telemetría ni un servicio de subida de archivos. La
+aplicación no envía al desarrollador tus archivos, nombres, ajustes ni métricas.
+
+Para poder reanudar trabajos, guarda localmente una base SQLite con las rutas,
+el progreso y los resultados. También guarda localmente las preferencias de
+salida y la referencia al último trabajo. Los archivos convertidos se guardan
+en la carpeta de salida indicada por la aplicación. En el modo de reemplazo,
+los originales se borran definitivamente tras verificar el resultado.
+
+Los enlaces a la web, LinkedIn y GitHub de la ficha del desarrollador solo se
+abren si los pulsas. Esas páginas tienen sus propias políticas de privacidad.
+El sistema operativo puede conservar registros locales de instalación.
+
+No se pide nombre, correo ni firma manuscrita para aceptar la licencia. La
+aceptación se realiza dentro del instalador, antes de instalar.

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reducidor — reduce fotos y vídeos en tu ordenador · Ignacio Bastos</title>
+<meta name="description" content="Programa gratis para Mac y Windows que reduce el peso de fotos y vídeos sin subirlos a internet. Comprueba cada resultado antes de tocar el original." />
+<link rel="canonical" href="https://reducidor.ignaciobastos.com/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:site_name" content="Ignacio Bastos" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Reducidor — fotos y vídeos más ligeros, sin salir de tu ordenador" />
+<meta property="og:description" content="Gratis para Mac y Windows. Sin cuenta, sin subir nada." />
+<meta property="og:image" content="https://reducidor.ignaciobastos.com/img/vista.jpg" />
+<meta property="og:url" content="https://reducidor.ignaciobastos.com/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Reducidor","softwareVersion":"1.4.1","operatingSystem":"macOS, Windows","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ignacio Bastos","url":"https://ignaciobastos.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#151515;--card:#1d1d1d;--text:#f4f3ee;--muted:#aaa9a3;--body:#cecdc7;--line:rgba(244,243,238,.16);--accent:#d7ff3f;--on-accent:#151515;--hover:rgba(244,243,238,.06);--pad:clamp(16px,5.5vw,90px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+.back{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;transition:color .2s,border-color .2s}
+.back:hover{color:var(--text);border-color:var(--text)}
+.hero{padding-top:clamp(40px,8vw,96px);padding-bottom:32px;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero__icon{width:84px;height:84px;margin-bottom:22px;filter:drop-shadow(0 10px 30px rgba(0,46,237,.35))}
+h1{font-size:clamp(44px,7vw,84px);line-height:.95;letter-spacing:-.04em;margin:0 0 18px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--body);margin:0 0 22px;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--body);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chips .i{width:15px;height:15px;color:var(--accent)}
+.dl{display:grid;gap:12px;max-width:440px}
+.btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--text)}
+.btn .i{width:24px;height:24px}
+.btn b{display:block;font-size:16px}
+.btn small{display:block;color:var(--muted);font-size:13px}
+.btn .arrow{margin-left:auto;width:20px;height:20px}
+.btn.is-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.is-main small{color:inherit;opacity:.75}
+.legal-line{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:14px 0 0}
+.legal-line .i{width:16px;height:16px}
+.legal-line a{text-decoration:underline;text-underline-offset:3px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35);background:#f4f7ff}
+.shot img{width:100%;height:auto}
+section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.1;margin:0 0 28px}
+h2 .i{width:28px;height:28px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);transition:background .2s}
+.tile:hover{background:var(--hover)}
+.tile .i{width:26px;height:26px;color:var(--accent);margin-bottom:14px}
+.tile b{display:block;font-size:16px;margin-bottom:4px}
+.tile span{color:var(--muted);font-size:14px}
+.warn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.os{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.os h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:18px}
+.os h3 .i{width:22px;height:22px}
+.os ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.os li{display:flex;gap:12px;align-items:flex-start;color:var(--body);font-size:15px;counter-increment:p}
+.os li::before{content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.os li b{color:var(--text)}
+details{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+summary{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .more{margin-left:auto;transition:transform .2s}
+details[open] summary .more{transform:rotate(180deg)}
+details ul{margin:0;padding:0 18px 16px;list-style:none;display:grid;gap:8px}
+details li{display:flex;gap:10px;color:var(--body);font-size:15px}
+details li .i{width:18px;height:18px;color:var(--accent);margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:border-color .2s}
+.links a:hover{border-color:var(--text)}
+.links .i{width:17px;height:17px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer a{display:flex;align-items:center;gap:8px}
+footer a:hover{color:var(--text)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.warn{grid-template-columns:1fr}}
+@media (max-width:520px){.tile{padding:16px}.tile b{font-size:15px}.back span{display:none}.hero__icon{width:68px;height:68px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 6.5c1.5-2 3.2-2.4 4-2.5-.1 1.3-.6 2.6-1.5 3.5-.8.8-1.7 1.1-2.5 1"/><path d="M16.8 12.5c0-2 1.4-3.1 2-3.4-1-1.6-2.6-1.9-3.3-1.9-1.4-.1-2.6.8-3.3.8-.7 0-1.8-.8-3-.8C7 7.3 4.6 8.7 4.6 12.4c0 1.1.2 2.3.6 3.5.6 1.6 2.6 5.6 4.7 5.5 1.1 0 1.8-.8 3.2-.8 1.3 0 2 .8 3.2.8 2.1 0 3.8-3.6 4.3-5.1-2.8-1.3-3.8-3.8-3.8-3.8Z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4V11.5H3zM13 4l8-1.2v8.7h-8zM3 13.5h7.5v7.1L3 19.5zM13 13.5h8v8.7l-8-1.2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-resume" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.7 5.1A10.7 10.7 0 0 1 22 12a10.8 10.8 0 0 1-1.4 2.2M14.1 14.2a3 3 0 0 1-4.2-4.2M17.5 17.5A10.8 10.8 0 0 1 2 12a10.8 10.8 0 0 1 4.4-5.4M2 2l20 20"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-1L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1L15.5 14a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/icono.png" alt="" width="28" height="28" />Reducidor</a>
+    <a class="back" href="https://ignaciobastos.com/"><svg class="i"><use href="#i-back"/></svg><span>ignaciobastos.com</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <img class="hero__icon" src="/img/icono.png" alt="Icono de Reducidor" width="84" height="84" />
+      <h1>Reducidor</h1>
+      <p class="lead">Fotos y vídeos más ligeros, sin sacarlos de tu ordenador.</p>
+      <ul class="chips">
+        <li><svg class="i"><use href="#i-gift"/></svg>Gratis</li>
+        <li><svg class="i"><use href="#i-monitor"/></svg>Mac y Windows</li>
+        <li><svg class="i"><use href="#i-tag"/></svg>Versión 1.4.1</li>
+      </ul>
+      <div class="dl">
+        <a class="btn" id="dl-mac" href="https://github.com/ignaciobastos/reducidor/releases/latest/download/Reducidor-Mac.pkg">
+          <svg class="i"><use href="#i-apple"/></svg>
+          <span><b>Descargar para Mac</b><small>Mac con chip Apple (M1 o posterior) · 54 MB</small></span>
+          <svg class="i arrow"><use href="#i-down"/></svg>
+        </a>
+        <a class="btn" id="dl-win" href="https://github.com/ignaciobastos/reducidor/releases/latest/download/Reducidor-Windows.exe">
+          <svg class="i"><use href="#i-win"/></svg>
+          <span><b>Descargar para Windows</b><small>Windows 10 y 11 · 57 MB</small></span>
+          <svg class="i arrow"><use href="#i-down"/></svg>
+        </a>
+      </div>
+      <p class="legal-line"><svg class="i"><use href="#i-scale"/></svg><span>Al descargarlo aceptas la <a href="/licencia.txt">licencia</a>. El instalador te la vuelve a enseñar.</span></p>
+    </div>
+    <div class="shot"><img src="/img/vista.jpg" alt="Ventana de Reducidor con la carpeta elegida y la lista de resultados" width="1000" height="750" /></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2><svg class="i"><use href="#i-sparkle"/></svg>Qué hace</h2>
+      <div class="grid">
+        <div class="tile"><svg class="i"><use href="#i-image"/></svg><b>Fotos</b><span>A WebP, JPG o PNG, carpeta entera con subcarpetas.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-video"/></svg><b>Vídeos</b><span>A MP4 (H.264), que se abre en cualquier sitio.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-check"/></svg><b>Comprueba antes</b><span>Revisa cada resultado antes de tocar el original.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-resume"/></svg><b>Sigue donde iba</b><span>Si se corta, retoma el trabajo sin empezar de cero.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><svg class="i"><use href="#i-lock"/></svg>Tus archivos no salen de casa</h2>
+      <div class="grid">
+        <div class="tile"><svg class="i"><use href="#i-folder"/></svg><b>Todo en tu equipo</b><span>No sube nada a internet.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-user-x"/></svg><b>Sin cuenta</b><span>Ni registro ni correo.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-eye-off"/></svg><b>Sin seguimiento</b><span>Ni analítica ni telemetría.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-file"/></svg><b>Tú eliges</b><span>Conservar los originales o reemplazarlos.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aviso">
+    <div class="wrap">
+      <h2><svg class="i"><use href="#i-alert"/></svg>Si al abrirlo sale un aviso</h2>
+      <div class="warn">
+        <div class="os">
+          <h3><svg class="i"><use href="#i-apple"/></svg>En Mac</h3>
+          <ol>
+            <li><span>Abre el instalador. Si dice que <b>no se puede abrir</b>, pulsa <b>Aceptar</b>.</span></li>
+            <li><span>Ve a <b>Ajustes del Sistema → Privacidad y seguridad</b>.</span></li>
+            <li><span>Abajo, pulsa <b>Abrir igualmente</b> y confirma con tu contraseña.</span></li>
+          </ol>
+        </div>
+        <div class="os">
+          <h3><svg class="i"><use href="#i-win"/></svg>En Windows</h3>
+          <ol>
+            <li><span>Si sale <b>Windows protegió su PC</b>, pulsa <b>Más información</b>.</span></li>
+            <li><span>Pulsa <b>Ejecutar de todas formas</b>.</span></li>
+            <li><span>Sigue el instalador y acepta la licencia.</span></li>
+          </ol>
+        </div>
+      </div>
+      <details>
+        <summary><svg class="i"><use href="#i-info"/></svg>Por qué sale el aviso<svg class="i more"><use href="#i-chev"/></svg></summary>
+        <ul>
+          <li><svg class="i"><use href="#i-shield"/></svg><span>Apple y Microsoft avisan con los programas que no llevan su firma de pago.</span></li>
+          <li><svg class="i"><use href="#i-code"/></svg><span>El código está a la vista: puedes revisarlo antes de instalar.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>Sale solo la primera vez.</span></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><svg class="i"><use href="#i-scale"/></svg>Licencia</h2>
+      <div class="grid" style="margin-bottom:22px">
+        <div class="tile"><svg class="i"><use href="#i-gift"/></svg><b>Gratis</b><span>También para el trabajo.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-code"/></svg><b>Mejorable</b><span>Puedes estudiarlo, cambiarlo y compartirlo.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-tag"/></svg><b>No se revende</b><span>Venderlo tal cual necesita permiso.</span></div>
+        <div class="tile"><svg class="i"><use href="#i-mail"/></svg><b>¿Dudas?</b><span><a href="https://ignaciobastos.com/#contacto" style="text-decoration:underline;text-underline-offset:3px">Escríbeme</a>.</span></div>
+      </div>
+      <div class="links">
+        <a href="/licencia.txt"><svg class="i"><use href="#i-scale"/></svg>Licencia completa</a>
+        <a href="/privacidad.txt"><svg class="i"><use href="#i-lock"/></svg>Privacidad</a>
+        <a href="https://github.com/ignaciobastos/reducidor/releases/latest/download/Reducidor-Codigo.zip"><svg class="i"><use href="#i-code"/></svg>Código fuente</a>
+        <a href="https://github.com/ignaciobastos/reducidor/releases"><svg class="i"><use href="#i-tag"/></svg>Todas las versiones</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ignacio Bastos</span>
+    <a href="https://ignaciobastos.com/"><svg class="i"><use href="#i-back"/></svg>Volver a ignaciobastos.com</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const win = /Windows/i.test(ua), mac = /Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua);
+  const main = win ? "dl-win" : mac ? "dl-mac" : null;
+  if (!main) return;
+  const el = document.getElementById(main);
+  el.classList.add("is-main");
+  el.parentNode.prepend(el);
+})();
+</script>
+</body>
+</html>
